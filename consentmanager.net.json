@@ -1,0 +1,305 @@
+{
+    "$schema": "https://raw.githubusercontent.com/cavi-au/Consent-O-Matic/master/rules.schema.json",
+    "customConsentManager": {
+        "detectors": [
+            {
+                "presentMatcher": [
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "#cmpbox"
+                        },
+                        "parent": {
+                            "selector": "#cmpwrapper"
+                        }
+                    }
+                ],
+                "showingMatcher": [
+                    {
+                        "type": "css",
+                        "target": {
+                            "selector": "#cmpbox .cmpboxinner"
+                        },
+                        "parent": {
+                            "selector": "#cmpwrapper"
+                        }
+                    }
+                ]
+            }
+        ],
+        "methods": [
+            {
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "click",
+                            "target": {
+                                "selector": "#cmpbox .cmpboxinner .cmpboxbtns #cmpwelcomebtncustom .cmptxt_btn_settings"
+                            },
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            }
+                        }
+                    ]
+                },
+                "name": "OPEN_OPTIONS"
+            },
+            {
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "foreach",
+                            "target": {
+                                "selector": "#cmpbox .cmpboxinner .cmptblboxcarousel .cmpboxdetailscarousel .cmpcarousel nav .cmpboxnavi .cmpboxnaviitem"
+                            },
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            },
+                            "action": {
+                                "type": "list",
+                                "actions": [
+                                    {
+                                        "type": "ifcss",
+                                        "target": {
+                                            "selector": "a[aria-label=\"Store and/or access information on a device\"], a[aria-label=\"Precise geolocation data, and identification through device scanning\"]"
+                                        },
+                                        "trueAction": {
+                                            "type": "consent",
+                                            "consents": [
+                                                {
+                                                    "matcher": {
+                                                        "type": "css",
+                                                        "target": {
+                                                            "selector": ".cmponofftext",
+                                                            "textFilter": [
+                                                                "on"
+                                                            ]
+                                                        },
+                                                        "parent": {
+                                                            "selector": ".cmptdchoice"
+                                                        }
+                                                    },
+                                                    "toggleAction": {
+                                                        "type": "click",
+                                                        "target": {
+                                                            "selector": "a[aria-label=\"Store and/or access information on a device\"], a[aria-label=\"Precise geolocation data, and identification through device scanning\"]"
+                                                        }
+                                                    },
+                                                    "type": "D"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "type": "ifcss",
+                                        "target": {
+                                            "selector": "a[aria-label=\"Personalised advertising and content, advertising and content measurement, audience research and services development\"]"
+                                        },
+                                        "trueAction": {
+                                            "type": "consent",
+                                            "consents": [
+                                                {
+                                                    "matcher": {
+                                                        "type": "css",
+                                                        "target": {
+                                                            "selector": ".cmponofftext",
+                                                            "textFilter": [
+                                                                "on"
+                                                            ]
+                                                        },
+                                                        "parent": {
+                                                            "selector": ".cmptdchoice"
+                                                        }
+                                                    },
+                                                    "toggleAction": {
+                                                        "type": "click",
+                                                        "target": {
+                                                            "selector": "a[aria-label=\"Personalised advertising and content, advertising and content measurement, audience research and services development\"]"
+                                                        }
+                                                    },
+                                                    "type": "F"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "type": "ifcss",
+                                        "target": {
+                                            "selector": "a[aria-label=\"Personalised advertising and content, advertising and content measurement, audience research and services development\"]"
+                                        },
+                                        "trueAction": {
+                                            "type": "consent",
+                                            "consents": [
+                                                {
+                                                    "matcher": {
+                                                        "type": "css",
+                                                        "target": {
+                                                            "selector": ".cmponofftext",
+                                                            "textFilter": [
+                                                                "on"
+                                                            ]
+                                                        },
+                                                        "parent": {
+                                                            "selector": ".cmptdchoice"
+                                                        }
+                                                    },
+                                                    "toggleAction": {
+                                                        "type": "click",
+                                                        "target": {
+                                                            "selector": "a[aria-label=\"Personalised advertising and content, advertising and content measurement, audience research and services development\"]"
+                                                        }
+                                                    },
+                                                    "type": "E"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "type": "ifcss",
+                                        "target": {
+                                            "selector": "a[aria-label=\"Measurement\"]"
+                                        },
+                                        "trueAction": {
+                                            "type": "consent",
+                                            "consents": [
+                                                {
+                                                    "matcher": {
+                                                        "type": "css",
+                                                        "target": {
+                                                            "selector": ".cmponofftext",
+                                                            "textFilter": [
+                                                                "on"
+                                                            ]
+                                                        },
+                                                        "parent": {
+                                                            "selector": ".cmptdchoice"
+                                                        }
+                                                    },
+                                                    "toggleAction": {
+                                                        "type": "click",
+                                                        "target": {
+                                                            "selector": "a[aria-label=\"Measurement\"]"
+                                                        }
+                                                    },
+                                                    "type": "B"
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
+                                        "type": "ifcss",
+                                        "target": {
+                                            "selector": "div[data-cmp-purpose=\"legint\"]"
+                                        },
+                                        "trueAction": {
+                                            "type": "consent",
+                                            "consents": [
+                                                {
+                                                    "matcher": {
+                                                        "type": "css",
+                                                        "target": {
+                                                            "selector": ".cmponofftext",
+                                                            "textFilter": [
+                                                                "on"
+                                                            ]
+                                                        },
+                                                        "parent": {
+                                                            "selector": ".cmptdchoice"
+                                                        }
+                                                    },
+                                                    "toggleAction": {
+                                                        "type": "click",
+                                                        "target": {
+                                                            "selector": "div[data-cmp-purpose=\"legint\"]"
+                                                        }
+                                                    },
+                                                    "type": "X"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "type": "foreach",
+                            "target": {
+                                "selector": "#cmpbox .cmptbl tbody tr.cmpvenditem"
+                            },
+                            "action": {
+                                "type": "consent",
+                                "consents": [
+                                    {
+                                        "matcher": {
+                                            "type": "css",
+                                            "target": {
+                                                "selector": ".cmponofftext",
+                                                "textFilter": [
+                                                    "on"
+                                                ]
+                                            },
+                                            "parent": {
+                                                "selector": ".cmptdchoice"
+                                            }
+                                        },
+                                        "toggleAction": {
+                                            "type": "click",
+                                            "target": {
+                                                "selector": ".cmpimgyesno, .cmptogglespan"
+                                            }
+                                        },
+                                        "type": "X"
+                                    }
+                                ]
+                            }
+                        }
+                    ]
+                },
+                "name": "DO_CONSENT"
+            },
+            {
+                "action": {
+                    "type": "click",
+                    "target": {
+                        "selector": "#cmpbox .cmpboxinner .cmpboxbtns .cmptxt_btn_save"
+                    },
+                    "parent": {
+                        "selector": "#cmpwrapper"
+                    }
+                },
+                "name": "SAVE_CONSENT"
+            },
+            {
+                "action": {
+                    "type": "list",
+                    "actions": [
+                        {
+                            "type": "hide",
+                            "target": {
+                                "selector": "#cmpbox2"
+                            },
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            }
+                        },
+                        {
+                            "type": "hide",
+                            "target": {
+                                "selector": "#cmpbox"
+                            },
+                            "parent": {
+                                "selector": "#cmpwrapper"
+                            }
+                        }
+                    ]
+                },
+                "name": "HIDE_CMP"
+            },
+            {
+                "name": "UTILITY"
+            }
+        ]
+    }
+}
